@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var s=localStorage.getItem('spgi-theme')||'dark';document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S&P Global — Análise aos Ramos de Negócio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS - S&P GLOBAL BRAND IDENTITY
+   ============================================================ */
+:root, [data-theme="light"], [data-theme="dark"] {
+  /* Dark master palette (forced) */
+  --bg:#0a0f1f;--bg-2:#0f1629;--bg-3:#141d35;--bg-card:#101830;
+  --border-strong:#2a3d63;
+  --text:#e6ecf5;--text-2:#a3b3cc;--text-3:#6b7a99;
+  --gold:#fbbf24;--green:#34d399;--red:#f87171;
+  --blue:#60a5fa;--cyan:#22d3ee;--orange:#fb923c;--purple:#c084fc;--pink:#f472b6;
+
+  /* Modelo's existing token names re-mapped to dark master */
+  --color-bg:             #0a0f1f;
+  --color-surface:        #101830;
+  --color-surface-2:      #141d35;
+  --color-surface-offset: #0f1629;
+  --color-divider:        #1f2d4d;
+  --color-border:         #2a3d63;
+  --color-text:           #e6ecf5;
+  --color-text-muted:     #a3b3cc;
+  --color-text-faint:     #6b7a99;
+  
+  /* Brand: changed from S&P Red to master blue (unifies with other 5 SPGI files) */
+  --color-primary:        #60a5fa; 
+  --color-primary-hover:  #93c5fd;
+  --color-primary-light:  #1a2545;
+  
+  /* Segment accents (dark mode) — keep didactic distinction */
+  --color-accent-blue:       #60a5fa;
+  --color-accent-blue-light:  rgba(96,165,250,.15);
+  --color-accent-green:      #34d399;
+  --color-accent-green-light: rgba(52,211,153,.15);
+  --color-accent-amber:      #fbbf24;
+  --color-accent-amber-light: rgba(251,191,36,.15);
+  --color-accent-rose:       #f87171;
+  --color-accent-rose-light:  rgba(248,113,113,.15);
+  --color-accent-indigo:     #c084fc;
+  --color-accent-indigo-light: rgba(192,132,252,.15);
+  
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.02), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.06);
+  
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --transition: 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.6);
+  --shadow-xl: 0 24px 48px rgba(0,0,0,0.8);
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-faint); }
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.0625rem);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+img, svg { display: block; max-width: 100%; }
+h1,h2,h3,h4,h5 { text-wrap: balance; line-height: 1.15; }
+p, li { text-wrap: pretty; }
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; outline: none; }
+a { color: var(--color-primary); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--color-primary-hover); }
+::selection { background: color-mix(in oklch, var(--color-primary) 20%, transparent); }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.container { max-width: 1240px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.container--narrow { max-width: 800px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0; }
+
+/* ============================================================
+   SCROLL-DRIVEN FADE REVEALS
+   ============================================================ */
+.fade-in { opacity: 1; }
+@supports (animation-timeline: scroll()) {
+  .fade-in {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: reveal-fade cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 25%;
+  }
+  @keyframes reveal-fade { to { opacity: 1; transform: translateY(0); } }
+}
+
+/* ============================================================
+   THEME TOGGLE
+   ============================================================ */
+.theme-btn {
+  width: 44px; height: 44px; border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition);
+}
+.theme-btn:hover { 
+  color: var(--color-text); 
+  background: var(--color-surface-2); 
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
+}
+.theme-btn svg { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.theme-btn:active svg { transform: rotate(45deg) scale(0.9); }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in oklch, var(--color-bg) 80%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid color-mix(in oklch, var(--color-divider) 50%, transparent);
+  padding-block: 1rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+.nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+/* CORPORATE S&P GLOBAL LOGO TYPOGRAPHY */
+.nav__logo {
+  display: flex; align-items: center;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text); 
+}
+.nav__badge {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  padding: 0.35rem 0.875rem; border-radius: var(--radius-full);
+  background: var(--color-primary-light); color: var(--color-primary);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em;
+  border: 1px solid color-mix(in oklch, var(--color-primary) 15%, transparent);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  padding-block: clamp(4rem, 10vw, 8rem);
+  border-bottom: 1px solid var(--color-divider);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  /* Red glow based on S&P Red */
+  background: radial-gradient(ellipse 100% 80% at 70% -20%, color-mix(in oklch, var(--color-primary) 8%, transparent), transparent);
+  pointer-events: none;
+}
+.hero__label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-primary); margin-bottom: 1.5rem;
+}
+.hero__label::before {
+  content: ''; display: block; width: 8px; height: 8px;
+  border-radius: var(--radius-full); background: currentColor;
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-primary) 40%, transparent); }
+  50% { opacity: 0.6; transform: scale(1.1); box-shadow: 0 0 0 6px color-mix(in oklch, var(--color-primary) 0%, transparent); }
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 2rem + 3.5vw, 5rem);
+  font-weight: 400; line-height: 1.05; letter-spacing: -0.02em;
+  margin-bottom: 1.5rem; max-width: 18ch;
+}
+.hero__title em { font-style: italic; color: var(--color-primary); }
+.hero__subtitle {
+  font-size: clamp(1.0625rem, 0.9rem + 0.5vw, 1.25rem);
+  color: var(--color-text-muted); max-width: 60ch; line-height: 1.75;
+  margin-bottom: 3rem;
+}
+.hero__stats {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+}
+.stat-pill {
+  display: inline-flex; flex-direction: column; align-items: flex-start;
+  padding: 1.125rem 1.5rem;
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+  min-width: 170px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.stat-pill:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-divider);
+}
+.stat-pill__label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-faint); margin-bottom: 0.375rem; }
+.stat-pill__value { font-size: 1.75rem; font-weight: 700; color: var(--color-text); line-height: 1.1; letter-spacing: -0.02em; }
+.stat-pill__value--primary { color: var(--color-primary); }
+
+/* ============================================================
+   SECTION LABELS / HEADERS
+   ============================================================ */
+.section-eyebrow {
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--color-primary); margin-bottom: 0.75rem;
+}
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.5rem + 1.5vw, 3rem);
+  font-weight: 400; line-height: 1.1; letter-spacing: -0.01em;
+}
+.section-heading em { font-style: italic; }
+
+/* ============================================================
+   OVERVIEW BAR
+   ============================================================ */
+.overview { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.overview__bar-row {
+  display: flex; border-radius: var(--radius-md); overflow: hidden;
+  height: 16px; margin-bottom: 2rem; gap: 3px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+.overview__bar-seg {
+  height: 100%; transition: opacity var(--transition), transform var(--transition);
+  cursor: pointer; border-radius: 3px;
+}
+.overview__bar-row:hover .overview__bar-seg:not(:hover) { opacity: 0.4; }
+.overview__bar-seg:hover { transform: scaleY(1.1); z-index: 1; }
+.overview__legend { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.legend-item {
+  display: flex; align-items: center; gap: 0.625rem;
+  font-size: 0.875rem; font-weight: 500; color: var(--color-text-muted); cursor: pointer;
+  transition: color var(--transition);
+}
+.legend-item:hover { color: var(--color-text); }
+.legend-dot { width: 12px; height: 12px; border-radius: var(--radius-full); flex-shrink: 0; box-shadow: inset 0 1px 2px rgba(0,0,0,0.1); }
+
+/* ============================================================
+   SEGMENT CARDS GRID
+   ============================================================ */
+.segments { padding-block: clamp(3rem, 6vw, 5rem); }
+.segments__header {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: 1.5rem; margin-bottom: 3rem;
+}
+.segments__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+  gap: 1.75rem;
+}
+
+/* ============================================================
+   SEGMENT CARD
+   ============================================================ */
+.seg-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 1.25rem;
+  z-index: 1;
+}
+.seg-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--card-color);
+  opacity: 0.8; transition: height var(--transition), opacity var(--transition);
+  z-index: -1;
+}
+.seg-card:hover {
+  box-shadow: var(--shadow-xl), 0 8px 24px color-mix(in oklch, var(--card-color) 15%, transparent);
+  transform: translateY(-5px);
+  border-color: color-mix(in oklch, var(--card-color) 30%, var(--color-border));
+}
+.seg-card:hover::after { height: 6px; opacity: 1; }
+.seg-card:active { transform: translateY(-2px); }
+.seg-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.seg-card__icon {
+  width: 52px; height: 52px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  background: var(--color-surface-offset);
+  transition: transform var(--transition);
+}
+.seg-card:hover .seg-card__icon { transform: scale(1.08) rotate(-3deg); }
+.seg-card__icon svg { width: 24px; height: 24px; }
+.seg-card__title { font-size: 1.125rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.375rem; }
+.seg-card__analogy { font-size: 0.875rem; color: var(--color-text-muted); font-style: italic; }
+.seg-card__desc { font-size: 0.9375rem; color: var(--color-text-muted); line-height: 1.65; }
+.seg-card__financials {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding-top: 1.5rem; border-top: 1px solid var(--color-divider);
+}
+.seg-card__revenue-label { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-faint); margin-bottom: 0.375rem; }
+.seg-card__revenue { font-size: 1.375rem; font-weight: 800; color: var(--color-text); letter-spacing: -0.01em;}
+.seg-card__margin-wrap { text-align: right; }
+.seg-card__margin-label { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-faint); margin-bottom: 0.375rem; }
+.seg-card__margin { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.01em;}
+.seg-card__cta {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.875rem; font-weight: 700; color: var(--color-text-muted);
+  margin-top: 0.75rem; transition: color var(--transition);
+}
+.seg-card:hover .seg-card__cta { color: var(--card-color); }
+.seg-card__cta svg { width: 16px; height: 16px; transition: transform var(--transition); }
+.seg-card:hover .seg-card__cta svg { transform: translateX(4px); }
+
+.mini-bar-track { height: 6px; border-radius: 4px; background: var(--color-surface-offset); overflow: hidden; margin-top: 1rem; box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);}
+.mini-bar-fill { height: 100%; border-radius: 4px; transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); background: var(--card-color); }
+
+.spinoff-badge {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: var(--color-accent-amber-light); color: var(--color-accent-amber);
+  font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 0.25rem 0.75rem; border-radius: var(--radius-full);
+  border: 1px solid color-mix(in oklch, var(--color-accent-amber) 25%, transparent);
+}
+
+/* ============================================================
+   GLOBAL STATS SECTION (Corporate Navy Background)
+   ============================================================ */
+.global-stats {
+  background: #0A1128; /* Deep S&P Corporate Navy */
+  color: #F8FAFC;
+  padding-block: clamp(4rem, 10vw, 7rem);
+  position: relative; overflow: hidden;
+}
+.global-stats::before {
+  content: '';
+  position: absolute; top: -50%; right: -10%;
+  width: 800px; height: 800px;
+  border-radius: var(--radius-full);
+  /* S&P Red glow */
+  background: radial-gradient(circle, color-mix(in oklch, var(--color-primary) 20%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.global-stats__eyebrow { color: var(--color-primary); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem 4rem; margin-top: 3.5rem; }
+.stat-block { transition: transform var(--transition); }
+.stat-block:hover { transform: translateY(-5px); }
+.stat-block__num {
+  font-family: var(--font-display); font-size: clamp(3rem, 2.5rem + 3vw, 4.5rem);
+  font-weight: 400; line-height: 1; margin-bottom: 0.75rem;
+  color: var(--color-primary);
+  text-shadow: 0 4px 16px color-mix(in oklch, var(--color-primary) 35%, transparent);
+}
+.stat-block__title { font-size: 1.0625rem; font-weight: 700; color: #ffffff; margin-bottom: 0.75rem; }
+.stat-block__desc { font-size: 0.9375rem; line-height: 1.65; color: #94A3B8; max-width: 30ch; }
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.how-it-works {
+  padding-block: clamp(4rem, 10vw, 7rem);
+  border-top: 1px solid var(--color-divider);
+}
+.flow-diagram {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0; margin-top: 3rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.flow-step {
+  padding: 2rem 1.75rem;
+  border-right: 1px solid var(--color-border);
+  position: relative; background: var(--color-surface-2);
+  transition: background var(--transition), transform var(--transition);
+  z-index: 1;
+}
+.flow-step:last-child { border-right: none; }
+.flow-step:hover { background: var(--color-surface); transform: scale(1.02); z-index: 2; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border-right-color: transparent;}
+.flow-step__num {
+  font-family: var(--font-display); font-size: 3.5rem;
+  color: var(--color-primary); opacity: 0.15; line-height: 1;
+  font-style: italic; margin-bottom: 1rem;
+}
+.flow-step__title { font-weight: 800; font-size: 1rem; margin-bottom: 0.625rem; }
+.flow-step__desc { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; }
+.flow-arrow {
+  position: absolute; top: 50%; right: -14px;
+  transform: translateY(-50%);
+  width: 28px; height: 28px;
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted); z-index: 3; font-size: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   MOAT / COMPETITIVE ADVANTAGES
+   ============================================================ */
+.moat { padding-block: clamp(4rem, 10vw, 7rem); background: var(--color-surface); border-top: 1px solid var(--color-divider); }
+.moat__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.moat-card {
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: 1.75rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.moat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.moat-card__icon { width: 40px; height: 40px; margin-bottom: 1.25rem; color: var(--color-primary); }
+.moat-card__title { font-size: 1rem; font-weight: 800; margin-bottom: 0.625rem; }
+.moat-card__desc { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(10, 15, 26, 0.7); /* Deep navy backdrop */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 200;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding: 2rem; }
+}
+.modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.modal {
+  background: var(--color-surface-2);
+  width: 100%; max-width: 960px;
+  max-height: 90dvh; overflow-y: auto;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.15), 0 0 0 1px var(--color-border);
+  transform: translateY(60px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+  opacity: 0;
+}
+@media (min-width: 640px) {
+  .modal { border-radius: var(--radius-xl); transform: scale(0.97); }
+}
+.modal-backdrop.is-open .modal { transform: none; opacity: 1; }
+.modal__header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in oklch, var(--color-surface-2) 90%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-divider);
+  padding: 1.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.modal__header-left { display: flex; align-items: center; gap: 1.25rem; }
+.modal__icon { 
+  width: 52px; height: 52px; border-radius: var(--radius-md); 
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; 
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.1), 0 4px 8px rgba(0,0,0,0.05);
+}
+.modal__icon svg { width: 24px; height: 24px; }
+.modal__title { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.modal__analogy { font-size: 0.875rem; color: var(--color-text-muted); font-style: italic; margin-top: 0.25rem; }
+.modal__close {
+  width: 40px; height: 40px; border-radius: var(--radius-full);
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition); flex-shrink: 0;
+  border: 1px solid transparent;
+}
+.modal__close:hover { background: var(--color-surface); border-color: var(--color-border); color: var(--color-text); transform: scale(1.05); }
+.modal__body { display: grid; grid-template-columns: 1fr; gap: 0; }
+@media (min-width: 768px) { .modal__body { grid-template-columns: 1.1fr 0.9fr; } }
+.modal__left { padding: 2rem; border-right: 1px solid var(--color-divider); }
+.modal__right { padding: 2rem; background: var(--color-surface); }
+.modal__section-label {
+  font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--color-text-faint); margin-bottom: 0.875rem;
+}
+.modal__desc { font-size: 1rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 2rem; }
+.client-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.client-tag {
+  font-size: 0.8125rem; font-weight: 600;
+  padding: 0.375rem 0.875rem; border-radius: var(--radius-full);
+  background: var(--color-surface-2); color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+.note-box {
+  background: var(--color-accent-amber-light);
+  border: 1px solid color-mix(in oklch, var(--color-accent-amber) 30%, transparent);
+  border-radius: var(--radius-md); padding: 1rem 1.25rem;
+  font-size: 0.875rem; color: var(--color-accent-amber);
+  display: flex; gap: 0.75rem; align-items: flex-start; line-height: 1.6;
+}
+.note-box svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 0.1rem; }
+/* Financials */
+.financials-header { display: flex; gap: 1.5rem; justify-content: space-between; margin-bottom: 2rem; }
+.fin-stat { }
+.fin-stat__label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-faint); margin-bottom: 0.375rem; }
+.fin-stat__value { font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em;}
+.rev-bars { display: flex; flex-direction: column; gap: 1.25rem; }
+.rev-bar-item {}
+.rev-bar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.375rem; gap: 0.5rem; }
+.rev-bar-label { font-size: 0.875rem; font-weight: 700; flex: 1; }
+.rev-bar-pct { font-size: 0.875rem; font-weight: 800; min-width: 2.5rem; text-align: right; }
+.rev-bar-track { height: 10px; border-radius: 5px; background: var(--color-surface-offset); overflow: hidden; margin-bottom: 0.5rem; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); }
+.rev-bar-fill { 
+  height: 100%; border-radius: 5px; transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1); width: 0; 
+  background-image: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+}
+.rev-bar-desc { font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.6; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--color-divider);
+  text-align: center;
+  font-size: 0.875rem; color: var(--color-text-faint);
+  background: var(--color-surface);
+}
+.footer a { color: var(--color-text-muted); transition: color var(--transition); }
+.footer a:hover { color: var(--color-primary); }
+
+/* ============================================================
+   RESPONSIVE TWEAKS
+   ============================================================ */
+@media (max-width: 768px) {
+  .flow-diagram { grid-template-columns: 1fr; }
+  .flow-step { border-right: none; border-bottom: 1px solid var(--color-border); }
+  .flow-step:last-child { border-bottom: none; }
+  .flow-step:hover { border-bottom-color: transparent; }
+  .flow-arrow { display: none; }
+  .modal__left { border-right: none; border-bottom: 1px solid var(--color-divider); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+/* ============================================================
+   LIGHT MODE OVERRIDES (toggle via [data-theme="light"])
+   ============================================================ */
+[data-theme="light"] {
+  --bg:#f5f7fa;
+  --bg-2:#ffffff;
+  --bg-3:#f1f5f9;
+  --bg-card:#ffffff;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --text:#0f172a;
+  --text-2:#475569;
+  --text-3:#94a3b8;
+  --brand:#1d4ed8;
+  --brand-d:#1e3a8a;
+  --brand-dark:#1e3a8a;
+  --brand-l:#dbeafe;
+  --brand-light:#dbeafe;
+  --gold:#b45309;
+  --gold-l:#fef3c7;
+  --gold-light:#fef3c7;
+  --green:#059669;
+  --green-l:#d1fae5;
+  --green-light:#d1fae5;
+  --red:#dc2626;
+  --red-l:#fee2e2;
+  --red-light:#fee2e2;
+  --blue:#1d4ed8;
+  --blue-l:#dbeafe;
+  --blue-light:#dbeafe;
+  --cyan:#0891b2;
+  --cyan-l:#cffafe;
+  --orange:#ea580c;
+  --orange-l:#fed7aa;
+  --purple:#7c3aed;
+  --purple-l:#ede9fe;
+  --pink:#db2777;
+  /* Risk severity (light mode) */
+  --c-crit:#dc2626;--c-high:#ea580c;--c-mod:#ca8a04;--c-low:#16a34a;
+  --bg-crit:#fee2e2;--bg-high:#ffedd5;--bg-mod:#fef9c3;--bg-low:#dcfce7;
+  --cell-crit:#fca5a5;--cell-high:#fdba74;--cell-mod:#fde68a;--cell-low:#86efac;
+  /* Modelo's color-* tokens (only relevant for that file) */
+  --color-bg:#f5f7fa;
+  --color-surface:#ffffff;
+  --color-surface-2:#ffffff;
+  --color-surface-offset:#f1f5f9;
+  --color-divider:#e2e8f0;
+  --color-border:#cbd5e1;
+  --color-text:#0f172a;
+  --color-text-muted:#475569;
+  --color-text-faint:#94a3b8;
+  --color-primary:#1d4ed8;
+  --color-primary-hover:#1e40af;
+  --color-primary-light:#dbeafe;
+  --color-accent-blue:#1d4ed8;
+  --color-accent-blue-light:#dbeafe;
+  --color-accent-green:#059669;
+  --color-accent-green-light:#d1fae5;
+  --color-accent-amber:#b45309;
+  --color-accent-amber-light:#fef3c7;
+  --color-accent-rose:#be123c;
+  --color-accent-rose-light:#fce7f3;
+  --color-accent-indigo:#7c3aed;
+  --color-accent-indigo-light:#ede9fe;
+  /* Legacy grey aliases (Saude) */
+  --grey-9:#0f172a;--grey-7:#475569;--grey-5:#94a3b8;--grey-3:#cbd5e1;
+  --grey-1:#f1f5f9;--grey-0:#f8fafc;
+}
+[data-theme="light"] body,
+[data-theme="light"] html { background: var(--bg); color: var(--text); }
+
+
+/* ============================================================
+   LIGHT MODE - polish for modelo (typography & cards)
+   ============================================================ */
+[data-theme="light"] body{background:var(--color-bg);color:var(--color-text)}
+[data-theme="light"] .stat-pill,[data-theme="light"] .stat-block,[data-theme="light"] .seg-card,[data-theme="light"] .fin-stat{background:var(--color-surface);border-color:var(--color-border)}
+[data-theme="light"] .stat-pill__label,[data-theme="light"] .stat-block__title,[data-theme="light"] .seg-card__margin-label{color:var(--color-text-muted)}
+[data-theme="light"] .hero__title{color:var(--color-text)}
+[data-theme="light"] .hero__subtitle{color:var(--color-text-muted)}
+[data-theme="light"] .section-heading{color:var(--color-text)}
+/* global-stats is intentionally dark — keep cards transparent inside it */
+[data-theme="light"] .global-stats .stat-block{background:transparent;border-color:rgba(255,255,255,0.12)}
+[data-theme="light"] .global-stats .stat-block__title{color:#ffffff}
+[data-theme="light"] .global-stats .stat-block__desc{color:#94A3B8}
+[data-theme="light"] .global-stats .section-heading{color:#ffffff}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <!-- Typography-based S&P Global Logo -->
+      <div class="nav__logo">
+        S<span style="color: var(--color-primary);">&amp;</span>P Global
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <span class="nav__badge">
+          <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor" opacity="0.8"/></svg>
+          Ramos de Negócio
+        </span>
+        <button class="theme-btn" data-theme-toggle aria-label="Alternar tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero__label">Análise aos Ramos de Negócio</div>
+    <h1 class="hero__title">Os Ramos de Negócio da <br/><em>S&P Global</em></h1>
+    <p class="hero__subtitle">
+      Uma análise detalhada aos <strong>5 ramos de negócio</strong> da S&P Global — como cada segmento opera, quem são os seus clientes, como gera receita e qual o seu peso financeiro no grupo.
+    </p>
+    <div class="hero__stats">
+      <div class="stat-pill fade-in" style="animation-delay: 0.1s">
+        <span class="stat-pill__label">Receita Total (2025)</span>
+        <span class="stat-pill__value stat-pill__value--primary">$15.34B</span>
+      </div>
+      <div class="stat-pill fade-in" style="animation-delay: 0.2s">
+        <span class="stat-pill__label">Margem Operacional</span>
+        <span class="stat-pill__value">~42%</span>
+      </div>
+      <div class="stat-pill fade-in" style="animation-delay: 0.3s">
+        <span class="stat-pill__label">Segmentos Ativos</span>
+        <span class="stat-pill__value">5</span>
+      </div>
+      <div class="stat-pill fade-in" style="animation-delay: 0.4s">
+        <span class="stat-pill__label">Receitas de Subscrição</span>
+        <span class="stat-pill__value">51%</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- OVERVIEW BAR -->
+<section class="overview">
+  <div class="container">
+    <div class="section-eyebrow">Distribuição de Receita</div>
+    <h2 class="section-heading" style="margin-bottom:2rem">Como se divide o <em>bolo</em> de $15.34B</h2>
+    <div class="overview__bar-row fade-in" id="overview-bar" aria-label="Distribuição de receita por segmento"></div>
+    <div class="overview__legend fade-in" id="overview-legend"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS — Didactic Flow -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-eyebrow">Como funciona o modelo</div>
+    <h2 class="section-heading" style="margin-bottom:0.75rem">A fórmula da <em>Informação como Produto</em></h2>
+    <p style="color:var(--color-text-muted);max-width:60ch;margin-bottom:2.5rem;font-size:1rem">
+      A SPGI não produz petróleo nem gere fundos. Cria dados, análises e índices — e vende o acesso repetidamente, gerando margens altamente lucrativas.
+    </p>
+    <div class="flow-diagram">
+      <div class="flow-step fade-in">
+        <div class="flow-step__num">1</div>
+        <div class="flow-step__title">Recolha de Dados</div>
+        <div class="flow-step__desc">Agrega dados de mercados financeiros, commodities, crédito e mobilidade em tempo real.</div>
+        <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-step__num">2</div>
+        <div class="flow-step__title">Processamento e Análise</div>
+        <div class="flow-step__desc">Transforma dados brutos em ratings, índices, benchmarks e insights analíticos únicos.</div>
+        <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-step__num">3</div>
+        <div class="flow-step__title">Distribuição por Subscrição</div>
+        <div class="flow-step__desc">Vende o acesso a essas "réguas do mercado" a bancos, gestoras e empresas energéticas.</div>
+        <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="flow-step fade-in">
+        <div class="flow-step__num">4</div>
+        <div class="flow-step__title">Efeito de Escala</div>
+        <div class="flow-step__desc">O custo marginal de servir mais um cliente é quase zero — impulsionando as margens operacionais.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGMENT CARDS -->
+<section class="segments" id="segments">
+  <div class="container">
+    <div class="segments__header fade-in">
+      <div>
+        <div class="section-eyebrow">Os 5 Ramos</div>
+        <h2 class="section-heading">Clica para analisar cada ramo</h2>
+      </div>
+    </div>
+    <div class="segments__grid" id="segments-grid"></div>
+  </div>
+</section>
+
+<!-- GLOBAL STATS (dark section) -->
+<section class="global-stats fade-in">
+  <div class="container">
+    <div class="section-eyebrow global-stats__eyebrow">A máquina em números</div>
+    <h2 class="section-heading" style="color:#fff;font-family:var(--font-display)">Por que é que a <em>SPGI vale tanto?</em></h2>
+    <div class="stats-grid">
+      <div class="stat-block fade-in">
+        <div class="stat-block__num">51%</div>
+        <div class="stat-block__title">Receitas de Subscrição</div>
+        <div class="stat-block__desc">A maior fatia do bolo. Contratos recorrentes e previsíveis que blindam a empresa contra crises económicas.</div>
+      </div>
+      <div class="stat-block fade-in">
+        <div class="stat-block__num">42%</div>
+        <div class="stat-block__title">Margem Operacional</div>
+        <div class="stat-block__desc">De cada $100 de receita, $42 são lucro operacional. Scalability extrema — o dado é produzido uma vez, vendido a milhares.</div>
+      </div>
+      <div class="stat-block fade-in">
+        <div class="stat-block__num">>90%</div>
+        <div class="stat-block__title">Controlo Institucional</div>
+        <div class="stat-block__desc">Vanguard, BlackRock e outros gigantes detêm mais de 90% das ações. Foco obsessivo em recompras e dividendos.</div>
+      </div>
+      <div class="stat-block fade-in">
+        <div class="stat-block__num">69%</div>
+        <div class="stat-block__title">Melhor Margem (Índices)</div>
+        <div class="stat-block__desc">O segmento S&P DJI tem a margem mais alta. O S&P 500 já foi criado — e os ETFs continuam a pagar licenças para sempre.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOAT / VANTAGENS COMPETITIVAS -->
+<section class="moat">
+  <div class="container">
+    <div class="section-eyebrow">Fosso Competitivo (Moat)</div>
+    <h2 class="section-heading" style="margin-bottom:0.75rem">Por que <em>ninguém substitui</em> a SPGI</h2>
+    <p style="color:var(--color-text-muted);max-width:60ch;font-size:1rem;">
+      Construída ao longo de 150+ anos, a posição da S&P Global é quase impossível de replicar.
+    </p>
+    <div class="moat__grid">
+      <div class="moat-card fade-in">
+        <svg class="moat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div class="moat-card__title">Efeito de Rede</div>
+        <div class="moat-card__desc">Quanto mais empresas e países usam os ratings da S&P, mais valiosos se tornam — criando um ciclo de auto-reforço impossível de quebrar para novos *players*.</div>
+      </div>
+      <div class="moat-card fade-in">
+        <svg class="moat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        <div class="moat-card__title">Marca e Confiança Histórica</div>
+        <div class="moat-card__desc">O S&P 500 é a "régua" global. Nenhum competidor consegue replicar da noite para o dia décadas de credibilidade histórica e confiança institucional acumulada.</div>
+      </div>
+      <div class="moat-card fade-in">
+        <svg class="moat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="moat-card__title">Regulação como Barreira</div>
+        <div class="moat-card__desc">Bancos e seguradoras são frequentemente obrigados por lei a usar ratings de agências reconhecidas oficialmente (NRSRO). A S&P é uma delas — em parte, por decreto.</div>
+      </div>
+      <div class="moat-card fade-in">
+        <svg class="moat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75"/><path d="M21 21v-2a4 4 0 00-3-3.87"/></svg>
+        <div class="moat-card__title">Elevados Custos de Mudança</div>
+        <div class="moat-card__desc">Os clientes integram soluções como o Capital IQ diretamente nos seus fluxos de trabalho diários. Migrar para outro sistema custa demasiado tempo, dinheiro e risco.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p>Baseado no Form 10-K da S&P Global Inc. — Ano fiscal terminado a 31 de Dezembro de 2025.</p>
+    <p style="margin-top:0.375rem;font-size:0.8125rem">Análise aos ramos de negócio da S&P Global, Inc. Não constitui aconselhamento financeiro.</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+  <div class="modal" id="modal">
+    <div class="modal__header">
+      <div class="modal__header-left">
+        <div class="modal__icon" id="modal-icon"></div>
+        <div>
+          <div class="modal__title" id="modal-title-text"></div>
+          <div class="modal__analogy" id="modal-analogy"></div>
+        </div>
+      </div>
+      <button class="modal__close" id="modal-close" aria-label="Fechar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="modal__left">
+        <div class="modal__section-label">O que fazem?</div>
+        <p class="modal__desc" id="modal-desc"></p>
+        <div class="modal__section-label">Quem compra? (Clientes)</div>
+        <div class="client-tags" id="modal-clients"></div>
+        <div id="modal-note" style="display:none"></div>
+      </div>
+      <div class="modal__right">
+        <div class="modal__section-label">Raio-X Financeiro (2025)</div>
+        <div class="financials-header">
+          <div class="fin-stat">
+            <div class="fin-stat__label">Receita</div>
+            <div class="fin-stat__value" id="modal-revenue"></div>
+          </div>
+          <div class="fin-stat" style="text-align:right">
+            <div class="fin-stat__label">Margem Op.</div>
+            <div class="fin-stat__value" id="modal-margin"></div>
+          </div>
+        </div>
+        <div class="modal__section-label">Como cobram? (Origem da Receita)</div>
+        <div class="rev-bars" id="modal-bars"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   DATA
+   ===================================================== */
+const SEGMENTS = [
+  {
+    id: 'indices',
+    title: 'S&P Dow Jones Indices',
+    analogy: '"Os Arquitetos das Réguas do Mercado"',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>`,
+    barColor: '#c084fc',
+    revenue: '$1.85B',
+    revenueNum: 1.85,
+    margin: '70%',
+    description: 'Criam e mantêm índices famosos como o S&P 500 ou o Dow Jones. Não gerem dinheiro diretamente — licenciam o uso destes índices a criadores de ETFs e fundos. Cada vez que alguém investe num ETF que segue o S&P 500, a SPGI recebe uma fatia.',
+    clients: ['Gestores de Ativos (BlackRock, Vanguard)', 'Bancos de Investimento', 'Bolsas de Valores', 'Gestores de Derivados'],
+    note: null,
+    spinoff: false,
+    revenueModel: [
+      { label: 'Asset-Linked Fees (% dos ETFs)', pct: 65, color: '#c084fc', desc: 'Cobram uma pequena % por cada dólar investido num ETF que use o seu índice. Completamente escalável — não há custo adicional em ter mais dinheiro indexado.' },
+      { label: 'Royalties de Transação', pct: 18, color: '#9894e0', desc: 'Royalties cobrados por cada contrato de derivados (futuros sobre S&P 500) transacionado nas bolsas.' },
+      { label: 'Subscrições de Dados', pct: 17, color: '#bbb9ec', desc: 'Taxas fixas para acesso a dados detalhados dos índices por parte de analistas e research.' }
+    ]
+  },
+  {
+    id: 'ratings',
+    title: 'S&P Global Ratings',
+    analogy: '"O Fiscal e o Selo de Qualidade da Dívida"',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>`,
+    barColor: '#60a5fa',
+    revenue: '$4.72B',
+    revenueNum: 4.72,
+    margin: '64%',
+    description: 'Quando uma empresa ou país quer emitir obrigações (pedir dinheiro emprestado), paga à S&P para avaliar o risco de incumprimento. O famoso rating (AAA, BB-, etc.) determina os juros que vão pagar. Sem rating, praticamente nenhum investidor institucional compra a dívida.',
+    clients: ['Corporações Globais', 'Governos e Municípios', 'Bancos e Seguradoras', 'Fundos de Dívida (CLO, CDO)'],
+    note: null,
+    spinoff: false,
+    revenueModel: [
+      { label: 'Transacional (Novas Emissões de Dívida)', pct: 52, color: '#60a5fa', desc: 'Taxas cobradas cada vez que é emitida nova dívida. Cíclico — sobe quando as taxas de juro baixam e há mais emissões.' },
+      { label: 'Não-Transacional (Surveillance)', pct: 48, color: '#7aaee0', desc: 'Contratos anuais para continuarem a monitorizar o risco de crédito de dívida já emitida. Altamente estável.' }
+    ]
+  },
+  {
+    id: 'market_intelligence',
+    title: 'Market Intelligence',
+    analogy: '"O Bloomberg / Netflix dos Dados Financeiros"',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h4m-4 4h8"/></svg>`,
+    barColor: '#34d399',
+    revenue: '$4.92B',
+    revenueNum: 4.92,
+    margin: '35%',
+    description: 'Fornecem terminais de dados financeiros profissionais (Capital IQ Pro), dados de mercados privados, modelos de estimativas de analistas e softwares de gestão de risco de crédito. É o ecrã para onde analistas, banqueiros e investidores olham todos os dias.',
+    clients: ['Analistas Financeiros', 'Private Equity e Venture Capital', 'Bancos de Investimento', 'Universidades e Research'],
+    note: null,
+    spinoff: false,
+    revenueModel: [
+      { label: 'Subscrições Recorrentes (Capital IQ)', pct: 84, color: '#34d399', desc: 'A maior máquina de subscrição da empresa. Instituições pagam anuidades pesadas para aceder às plataformas — e raramente saem.' },
+      { label: 'Variável / Volume (Processamento)', pct: 13, color: '#74b887', desc: 'Proporcional ao número de transações processadas em softwares de risco específicos.' },
+      { label: 'Outros (Eventos, Consultoria)', pct: 3, color: '#a8d4b4', desc: 'Serviços de aconselhamento e conferências de research.' }
+    ]
+  },
+  {
+    id: 'energy',
+    title: 'S&P Global Commodity Insights',
+    analogy: '"O Termómetro do Petróleo e das Energias"',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+    barColor: '#fb923c',
+    revenue: '$2.10B',
+    revenueNum: 2.10,
+    margin: '47%',
+    description: 'Definem os preços de referência (benchmarks) globais para matérias-primas como petróleo bruto, gás natural, carvão e créditos de carbono. Quando um produtor do Médio Oriente vende crude, o preço base é frequentemente o "Platts Price". São o árbitro global das commodities.',
+    clients: ['Produtores de Energia (BP, Shell, etc.)', 'Traders de Matérias-Primas', 'Transportadoras e Utilities', 'Reguladores e Governos'],
+    note: 'Forte aposta em IA e aquisições na área da Transição Energética — nomeadamente hidrogénio verde, captura de carbono e mercados de crédito de carbono.',
+    spinoff: false,
+    revenueModel: [
+      { label: 'Subscrições de Dados e Relatórios', pct: 88, color: '#fb923c', desc: 'Contratos anuais para aceder a benchmarks diários de preços de commodities e análises de mercado energético.' },
+      { label: 'Não-Subscrição (Eventos como CERAWeek)', pct: 7, color: '#dea370', desc: 'Conferências globais de elite para a indústria energética — o "Davos" do petróleo.' },
+      { label: 'Royalties de Licenciamento', pct: 5, color: '#ecccaa', desc: 'Licenciamento dos preços de referência para as bolsas de commodities (ICE, CME, etc.).' }
+    ]
+  },
+  {
+    id: 'mobility',
+    title: 'S&P Global Mobility',
+    analogy: '"O Raio-X Completo da Indústria Automóvel"',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v5"/><circle cx="15.5" cy="17.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><path d="M15 17H9"/></svg>`,
+    barColor: '#f87171',
+    revenue: '$1.75B',
+    revenueNum: 1.75,
+    margin: '30%',
+    description: 'Donos do famoso CARFAX. Fornecem previsões de vendas de automóveis, dados históricos de veículos usados (para seguradoras e bancos), e plataformas de otimização de campanhas de marketing para concessionários. São os olhos da indústria automóvel — de ponta a ponta.',
+    clients: ['Fabricantes (OEMs: Toyota, VW, Ford)', 'Concessionários e Grupos Automóveis', 'Seguradoras', 'Credores e Bancos Automóveis'],
+    note: 'SPIN-OFF EM CURSO (2026): A S&P Global anunciou a separação deste segmento para focar o core no financeiro e commodities. A Mobility deverá tornar-se uma empresa independente cotada em bolsa.',
+    spinoff: true,
+    revenueModel: [
+      { label: 'Subscrições (CARFAX, Plataformas Analíticas)', pct: 81, color: '#f87171', desc: 'Históricos de veículos e plataformas de dados preditivos para fabricantes, stand e seguradoras.' },
+      { label: 'Transacional / Não-Subscrição', pct: 19, color: '#de8590', desc: 'Taxas pagas em recalls de segurança e serviços pontuais a fabricantes.' }
+    ]
+  }
+];
+
+const TOTAL_REVENUE = SEGMENTS.reduce((s, seg) => s + seg.revenueNum, 0);
+
+/* =====================================================
+   OVERVIEW BAR
+   ===================================================== */
+function buildOverviewBar() {
+  const barEl = document.getElementById('overview-bar');
+  const legendEl = document.getElementById('overview-legend');
+  SEGMENTS.forEach(seg => {
+    const pct = ((seg.revenueNum / TOTAL_REVENUE) * 100).toFixed(1);
+    const bar = document.createElement('div');
+    bar.className = 'overview__bar-seg';
+    bar.style.cssText = `width:${pct}%;background:${seg.barColor};`;
+    bar.title = `${seg.title}: ${pct}%`;
+    bar.addEventListener('click', () => openModal(seg));
+    barEl.appendChild(bar);
+
+    const legendItem = document.createElement('div');
+    legendItem.className = 'legend-item';
+    legendItem.innerHTML = `<span class="legend-dot" style="background:${seg.barColor}"></span><span>${seg.title.replace('S&P Global ', '').replace('S&P Dow Jones ', '')} <strong style="color:var(--color-text)">${pct}%</strong></span>`;
+    legendItem.addEventListener('click', () => openModal(seg));
+    legendEl.appendChild(legendItem);
+  });
+}
+
+/* =====================================================
+   SEGMENT CARDS
+   ===================================================== */
+function buildCards() {
+  const grid = document.getElementById('segments-grid');
+  SEGMENTS.forEach((seg, i) => {
+    const pct = ((seg.revenueNum / TOTAL_REVENUE) * 100).toFixed(0);
+    const card = document.createElement('article');
+    card.className = 'seg-card fade-in';
+    card.style.setProperty('--card-color', seg.barColor);
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Abrir detalhes de ${seg.title}`);
+    
+    card.innerHTML = `
+      ${seg.spinoff ? `<div class="spinoff-badge">⚡ Spin-off 2026</div>` : ''}
+      <div class="seg-card__header">
+        <div class="seg-card__icon" style="color:${seg.barColor}">
+          ${seg.icon}
+        </div>
+      </div>
+      <div>
+        <div class="seg-card__title">${seg.title}</div>
+        <div class="seg-card__analogy">${seg.analogy}</div>
+      </div>
+      <div class="seg-card__desc">${seg.description.slice(0, 130)}…</div>
+      <div>
+        <div class="mini-bar-track">
+          <div class="mini-bar-fill" data-width="${pct}"></div>
+        </div>
+        <div style="font-size:0.6875rem;font-weight:600;color:var(--color-text-faint);margin-top:0.5rem">${pct}% da receita total</div>
+      </div>
+      <div class="seg-card__financials">
+        <div>
+          <div class="seg-card__revenue-label">Receita 2025</div>
+          <div class="seg-card__revenue">${seg.revenue}</div>
+        </div>
+        <div class="seg-card__margin-wrap">
+          <div class="seg-card__margin-label">Margem Op.</div>
+          <div class="seg-card__margin" style="color:${seg.barColor}">${seg.margin}</div>
+        </div>
+      </div>
+      <div class="seg-card__cta">
+        <span>Ver análise completa</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(seg));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(seg); } });
+    grid.appendChild(card);
+  });
+
+  // Animate mini bars
+  const bars = document.querySelectorAll('.mini-bar-fill');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.style.width = el.dataset.width + '%';
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => { b.style.width = '0'; io.observe(b); });
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+const backdrop = document.getElementById('modal-backdrop');
+const modal = document.getElementById('modal');
+let prevFocus = null;
+
+function openModal(seg) {
+  prevFocus = document.activeElement;
+
+  // Populate
+  const iconEl = document.getElementById('modal-icon');
+  iconEl.innerHTML = seg.icon;
+  iconEl.style.color = seg.barColor;
+
+  document.getElementById('modal-title-text').textContent = seg.title;
+  document.getElementById('modal-analogy').textContent = seg.analogy;
+  document.getElementById('modal-desc').textContent = seg.description;
+
+  // Revenue & margin colors
+  document.getElementById('modal-revenue').textContent = seg.revenue;
+  const marginEl = document.getElementById('modal-margin');
+  marginEl.textContent = seg.margin;
+  marginEl.style.color = seg.barColor;
+
+  // Clients
+  const clientsEl = document.getElementById('modal-clients');
+  clientsEl.innerHTML = '';
+  seg.clients.forEach(c => {
+    const tag = document.createElement('span');
+    tag.className = 'client-tag';
+    tag.textContent = c;
+    clientsEl.appendChild(tag);
+  });
+
+  // Note
+  const noteEl = document.getElementById('modal-note');
+  if (seg.note) {
+    noteEl.style.display = 'flex';
+    noteEl.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>${seg.note}</span>`;
+  } else {
+    noteEl.style.display = 'none';
+  }
+
+  // Rev bars
+  const barsEl = document.getElementById('modal-bars');
+  barsEl.innerHTML = '';
+  seg.revenueModel.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'rev-bar-item';
+    div.innerHTML = `
+      <div class="rev-bar-top">
+        <span class="rev-bar-label">${item.label}</span>
+        <span class="rev-bar-pct" style="color:${item.color}">${item.pct}%</span>
+      </div>
+      <div class="rev-bar-track">
+        <div class="rev-bar-fill" style="background-color:${item.color}" data-w="${item.pct}"></div>
+      </div>
+      <div class="rev-bar-desc">${item.desc}</div>
+    `;
+    barsEl.appendChild(div);
+  });
+
+  backdrop.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+
+  // Animate bars after layout
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      modal.querySelectorAll('.rev-bar-fill').forEach(b => {
+        b.style.width = b.dataset.w + '%';
+      });
+    });
+  });
+
+  modal.querySelector('.modal__close').focus();
+}
+
+function closeModal() {
+  backdrop.classList.remove('is-open');
+  document.body.style.overflow = '';
+  if (prevFocus) prevFocus.focus();
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeModal(); });
+
+/* =====================================================
+   THEME TOGGLE
+   ===================================================== */
+(function(){
+  const btn = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  updateIcon();
+
+  btn.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    updateIcon();
+  });
+
+  function updateIcon() {
+    btn.innerHTML = theme === 'dark'
+      ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
+      : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  }
+})();
+
+/* =====================================================
+   INIT
+   ===================================================== */
+buildOverviewBar();
+buildCards();
+</script>
+<button id="spgi-theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema" style="position:fixed;top:14px;right:14px;z-index:9999;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s ease,background-color .25s,color .25s,border-color .25s;font-family:system-ui,-apple-system,'Segoe UI Emoji','Apple Color Emoji',sans-serif;line-height:1;padding:0">☀</button>
+<script>(function(){function apply(t){var b=document.getElementById('spgi-theme-toggle');if(b)b.textContent=t==='dark'?'☀':'☾';}var cur=document.documentElement.getAttribute('data-theme')||'dark';apply(cur);var btn=document.getElementById('spgi-theme-toggle');if(btn){btn.addEventListener('click',function(){var c=document.documentElement.getAttribute('data-theme')||'dark';var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);apply(n);try{localStorage.setItem('spgi-theme',n)}catch(e){}});btn.addEventListener('mouseenter',function(){btn.style.transform='scale(1.08)'});btn.addEventListener('mouseleave',function(){btn.style.transform='scale(1)'});}})();</script>
+
+</body>
+</html>
